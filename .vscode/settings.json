@@ -1,0 +1,4 @@
+{
+  "atlas.containerRuntime": "docker",
+  "atlas.containerImage": "atlas-runtime-node22:2.5.0"
+}

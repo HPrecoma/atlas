@@ -1,0 +1,273 @@
+{
+  "name": "atlas-2-engenheiro",
+  "displayName": "Atlas 2.5 — Agent Runtime",
+  "description": "Motor de execução que mantém a tarefa ativa, testa em cópia temporária, observa falhas, corrige e só conclui depois que a suíte passa no projeto real com aprovação.",
+  "version": "2.5.0",
+  "publisher": "atlas-local",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:atlas.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "atlas",
+          "title": "Atlas",
+          "icon": "media/atlas.svg"
+        }
+      ]
+    },
+    "views": {
+      "atlas": [
+        {
+          "id": "atlas.sidebar",
+          "name": "Atlas 2.5"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "atlas.runTask",
+        "title": "Atlas: Planejar e executar tarefa (modo agente)"
+      },
+      {
+        "command": "atlas.compareModels",
+        "title": "Atlas: Comparar opiniões de modelos"
+      },
+      {
+        "command": "atlas.ask",
+        "title": "Atlas: Conversar sobre desenvolvimento"
+      },
+      {
+        "command": "atlas.analyzeWorkspace",
+        "title": "Atlas: Analisar projeto aberto"
+      },
+      {
+        "command": "atlas.learnSelection",
+        "title": "Atlas: Aprender com seleção"
+      },
+      {
+        "command": "atlas.fixActiveFile",
+        "title": "Atlas: Propor correção para arquivo aberto"
+      },
+      {
+        "command": "atlas.importConversation",
+        "title": "Atlas: Importar conversa de outra IA"
+      },
+      {
+        "command": "atlas.captureDiagnostics",
+        "title": "Atlas: Aprender com erros e diagnósticos"
+      },
+      {
+        "command": "atlas.createSkill",
+        "title": "Atlas: Criar skill a partir de aprendizado"
+      },
+      {
+        "command": "atlas.reviewLearning",
+        "title": "Atlas: Revisar aprendizados"
+      },
+      {
+        "command": "atlas.selectModel",
+        "title": "Atlas: Selecionar modelo de IA"
+      },
+      {
+        "command": "atlas.openMemory",
+        "title": "Atlas: Abrir memória"
+      },
+      {
+        "command": "atlas.resumeTask",
+        "title": "Atlas: Retomar tarefa interrompida"
+      },
+      {
+        "command": "atlas.searchMemory",
+        "title": "Atlas: Pesquisar memória por assunto"
+      },
+      {
+        "command": "atlas.evaluateSkills",
+        "title": "Atlas: Importar e avaliar skills de programação"
+      },
+      {
+        "command": "atlas.engineeringReport",
+        "title": "Atlas: Ver desempenho e competências"
+      },
+      {
+        "command": "atlas.createCompetencyTests",
+        "title": "Atlas: Criar testes de competência"
+      },
+      {
+        "command": "atlas.compareStrategies",
+        "title": "Atlas: Comparar estratégias e modelos"
+      },
+      {
+        "command": "atlas.recommendModel",
+        "title": "Atlas: Recomendar modelo por tipo de tarefa"
+      },
+      {
+        "command": "atlas.checkSkillFreshness",
+        "title": "Atlas: Verificar skills desatualizadas"
+      },
+      {
+        "command": "atlas.proposeArchitecture",
+        "title": "Atlas: Propor melhorias na arquitetura"
+      },
+      {
+        "command": "atlas.recordTestResult",
+        "title": "Atlas: Registrar resultado de teste"
+      },
+      {
+        "command": "atlas.benchmarkModels",
+        "title": "Atlas: Benchmark real de modelos com testes"
+      },
+      {
+        "command": "atlas.engineeringCycle",
+        "title": "Atlas: Executar ciclo completo de autoaperfeiçoamento"
+      },
+      {
+        "command": "atlas.runRuntime",
+        "title": "Atlas: Executar tarefa no runtime do agente"
+      },
+      {
+        "command": "atlas.resumeRuntime",
+        "title": "Atlas: Retomar runtime do agente"
+      },
+      {
+        "command": "atlas.queryKnowledge",
+        "title": "Atlas: Consultar Knowledge Engine"
+      },
+      {
+        "command": "atlas.runExperiment",
+        "title": "Atlas: Executar experimento comparativo"
+      },
+      {
+        "command": "atlas.auditKnowledge",
+        "title": "Atlas: Auditar Knowledge Engine"
+      },
+      {
+        "command": "atlas.runOrchestratedTask",
+        "title": "Atlas: Executar tarefa com ATLAS CORE (Multi-Agente)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "atlas.ask",
+          "when": "view == atlas.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Atlas 2.5",
+      "properties": {
+        "atlas.maxWorkspaceFiles": {
+          "type": "number",
+          "default": 35,
+          "minimum": 5,
+          "maximum": 150,
+          "description": "Máximo de arquivos incluídos em uma análise de contexto."
+        },
+        "atlas.maxFileChars": {
+          "type": "number",
+          "default": 14000,
+          "minimum": 1000,
+          "maximum": 50000,
+          "description": "Limite de caracteres por arquivo enviado ao modelo."
+        },
+        "atlas.includeHiddenFiles": {
+          "type": "boolean",
+          "default": false,
+          "description": "Permite incluir arquivos ocultos (pastas de dependências continuam excluídas)."
+        },
+        "atlas.requireApprovalForEdits": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exige confirmação antes de aplicar qualquer alteração proposta."
+        },
+        "atlas.containerRuntime": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "docker",
+            "podman"
+          ],
+          "default": "auto",
+          "description": "Runtime de contêiner usado para executar testes. O Atlas nunca executa testes no host como fallback."
+        },
+        "atlas.containerImage": {
+          "type": "string",
+          "default": "",
+          "description": "Imagem local, previamente instalada e compatível com os testes e dependências do projeto. Imagens não são baixadas automaticamente."
+        },
+        "atlas.maxRuntimeIterations": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Máximo de ciclos observar-corrigir do runtime antes de parar por falta de progresso."
+        },
+        "atlas.maxAgentSteps": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Limite de etapas planejadas por ciclo de desenvolvimento."
+        },
+        "atlas.maxAgentFiles": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Máximo de arquivos que uma etapa pode propor em um patch multi-arquivo."
+        },
+        "atlas.maxMemoryResults": {
+          "type": "number",
+          "default": 12,
+          "minimum": 3,
+          "maximum": 30,
+          "description": "Máximo de aprendizados relevantes recuperados para o contexto."
+        },
+        "atlas.maxImportedSkills": {
+          "type": "number",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Limite de skills importadas por avaliação."
+        },
+        "atlas.skillMaxAgeDays": {
+          "type": "number",
+          "default": 180,
+          "minimum": 30,
+          "maximum": 730,
+          "description": "Idade máxima, em dias, de uma avaliação de skill antes de sinalizá-la para revisão."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "lint:security": "eslint src",
+    "audit:dependencies": "npm audit",
+    "package": "npm run compile && npx vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.96.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-security": "^4.2.1",
+    "typescript": "^5.7.2"
+  }
+}

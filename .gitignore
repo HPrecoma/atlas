@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.vsix
+.atlas/
+
+# VSIX packaging leftovers
+\[Content_Types\].xml
+extension.vsixmanifest
+
+# Local experiment file
+ola_mundo.py

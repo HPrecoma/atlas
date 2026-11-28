@@ -1,0 +1,7 @@
+src/**
+.vscode/**
+.gitignore
+**/*.map
+**/*.ts
+!dist/**/*.js
+!dist/**/*.js.map
